@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mushroom Focus 🍄</title>
+
+<style>
+
+/* ==============================
+   PAGE
+============================== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at top, #536b3d, #182416 70%);
+
+    font-family: Georgia, serif;
+    color: #f3ead3;
+
+    overflow: hidden;
+}
+
+.app {
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   SPEECH
+============================== */
+
+#speech {
+    min-height: 55px;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   FOREST
+============================== */
+
+.forest {
+    height: 330px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    border-bottom: 5px solid #715d3d;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   GRASS
+============================== */
+
+.grass {
+    position: absolute;
+    bottom: 0;
+
+    width: 100%;
+    height: 25px;
+
+    background:
+        repeating-linear-gradient(
+            70deg,
+            transparent,
+            transparent 15px,
+            #304b25 16px,
+            #304b25 20px
+        );
+
+    opacity: 0.7;
+}
+
+
+/* ==============================
+   MUSHROOM
+============================== */
+
+#mushroom {
+    width: 100px;
+    height: 125px;
+
+    position: relative;
+    z-index: 3;
+
+    transform-origin: bottom center;
+    transform: scale(0.65);
+
+    transition: transform 1s linear;
+}
+
+
+/* CAP */
+
+.cap {
+    width: 100px;
+    height: 58px;
+
+    background: #c94f3d;
+
+    border-radius: 100px 100px 35px 35px;
+
+    position: absolute;
+    top: 0;
+
+    box-shadow:
+        inset 0 -10px rgba(0,0,0,0.14);
+}
+
+
+/* SPOTS */
+
+.spot {
+    position: absolute;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #f6e8c8;
+}
+
+.spot1 {
+    left: 17px;
+    top: 18px;
+}
+
+.spot2 {
+    left: 45px;
+    top: 8px;
+}
+
+.spot3 {
+    left: 70px;
+    top: 22px;
+}
+
+
+/* STEM */
+
+.stem {
+    width: 46px;
+    height: 78px;
+
+    position: absolute;
+
+    left: 27px;
+    bottom: 0;
+
+    background: #ead9b4;
+
+    border-radius: 12px 12px 20px 20px;
+}
+
+
+/* ==============================
+   FACE
+============================== */
+
+.eye {
+    position: absolute;
+
+    width: 8px;
+    height: 11px;
+
+    background: #222;
+
+    border-radius: 50%;
+
+    top: 23px;
+}
+
+.left-eye {
+    left: 10px;
+}
+
+.right-eye {
+    right: 10px;
+}
+
+.mouth {
+    position: absolute;
+
+    width: 15px;
+    height: 8px;
+
+    border-top: 3px solid #333;
+
+    border-radius: 50%;
+
+    left: 15px;
+    top: 45px;
+}
+
+
+/* ==============================
+   ROCK
+============================== */
+
+#rock {
+    position: absolute;
+
+    top: -300px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 190px;
+    height: 145px;
+
+    background: #65645f;
+
+    border-radius: 50% 45% 55% 40%;
+
+    z-index: 10;
+
+    box-shadow:
+        inset -20px -20px rgba(0,0,0,0.22);
+
+    display: none;
+}
+
+#rock::before {
+    content: "";
+
+    position: absolute;
+
+    width: 55px;
+    height: 30px;
+
+    border-top: 5px solid #4c4b47;
+
+    transform: rotate(-25deg);
+
+    left: 25px;
+    top: 35px;
+}
+
+
+/* ==============================
+   FUNGAL GOO
+============================== */
+
+#goo {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 30px;
+    height: 10px;
+
+    transform: translateX(-50%);
+
+    background: #9c2637;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    z-index: 2;
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+.nervous {
+    animation: nervousShake 0.15s infinite;
+}
+
+@keyframes nervousShake {
+
+    0% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+
+    100% {
+        transform: rotate(-2deg);
+    }
+
+}
+
+
+.rockFall {
+    animation: rockFall 0.65s forwards;
+}
+
+@keyframes rockFall {
+
+    0% {
+        top: -300px;
+    }
+
+    80% {
+        top: 175px;
+    }
+
+    100% {
+        top: 185px;
+    }
+
+}
+
+
+.squashed {
+    animation: squash 0.15s forwards;
+}
+
+@keyframes squash {
+
+    to {
+        transform:
+            scaleX(1.8)
+            scaleY(0.12);
+
+        filter: brightness(0.7);
+    }
+
+}
+
+
+.splat {
+    animation: splat 0.35s forwards;
+}
+
+@keyframes splat {
+
+    0% {
+        opacity: 0;
+        width: 30px;
+        height: 10px;
+    }
+
+    100% {
+        opacity: 1;
+        width: 230px;
+        height: 24px;
+    }
+
+}
+
+
+.happy {
+    animation: happyBounce 0.5s infinite alternate;
+}
+
+@keyframes happyBounce {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-14px);
+    }
+
+}
+
+
+.screenShake {
+    animation: screenShake 0.25s;
+}
+
+@keyframes screenShake {
+
+    0%   { transform: translate(0,0); }
+    25%  { transform: translate(-8px,3px); }
+    50%  { transform: translate(8px,-3px); }
+    75%  { transform: translate(-5px,2px); }
+    100% { transform: translate(0,0); }
+
+}
+
+
+/* ==============================
+   TIMER
+============================== */
+
+#timer {
+    font-family: monospace;
+
+    font-size: 55px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 10px;
+}
+
+#status {
+    min-height: 30px;
+
+    font-size: 17px;
+
+    margin-bottom: 15px;
+
+    opacity: 0.85;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    padding: 12px 23px;
+
+    margin: 5px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    background: #e8d7ae;
+
+    color: #24301d;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #fff0c8;
+}
+
+
+#message {
+    margin-top: 20px;
+
+    min-height: 50px;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app" id="app">
+
+    <h1>🍄 Mushroom Focus</h1>
+
+    <div class="subtitle">
+        Your concentration keeps him alive.
+    </div>
+
+
+    <div id="speech">
+        "Help me! Study for at least 15 minutes!"
+    </div>
+
+
+    <div class="forest">
+
+        <div class="grass"></div>
+
+        <div id="goo"></div>
+
+        <div id="rock"></div>
+
+
+        <div id="mushroom">
+
+            <div class="cap">
+
+                <div class="spot spot1"></div>
+                <div class="spot spot2"></div>
+                <div class="spot spot3"></div>
+
+            </div>
+
+
+            <div class="stem">
+
+                <div class="eye left-eye"></div>
+
+                <div class="eye right-eye"></div>
+
+                <div class="mouth"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="timer">
+        00:00
+    </div>
+
+
+    <div id="status">
+        ⚠️ Keep studying for 15 minutes to save him.
+    </div>
+
+
+    <div>
+
+        <button onclick="startTimer()">
+            Start
+        </button>
+
+        <button onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button onclick="resetTimer()">
+            Reset
+        </button>
+
+    </div>
+
+
+    <div id="message"></div>
+
+</div>
+
+
+<script>
+
+/* ================================================
+   TESTING
+
+   true:
+       15 seconds = safe
+       60 seconds = finished
+
+   false:
+       15 minutes = safe
+       60 minutes = finished
+================================================ */
+
+const TEST_MODE = true;
+
+
+const SAFE_TIME =
+    TEST_MODE ? 15 : 15 * 60;
+
+
+const MAX_TIME =
+    TEST_MODE ? 60 : 60 * 60;
+
+
+/* ================================================
+   VARIABLES
+================================================ */
+
+let seconds = 0;
+
+let timerInterval = null;
+
+let mushroomDead = false;
+
+let completed = false;
+
+
+/* ================================================
+   START
+================================================ */
+
+function startTimer() {
+
+    if (mushroomDead || completed) {
+        return;
+    }
+
+    if (timerInterval !== null) {
+        return;
+    }
+
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        updateTimer();
+
+        updateMushroom();
+
+        updateDialogue();
+
+
+        if (seconds >= MAX_TIME) {
+
+            finishSession();
+
+        }
+
+    }, 1000);
+
+}
+
+
+/* ================================================
+   PAUSE
+================================================ */
+
+function pauseTimer() {
+
+    if (timerInterval === null) {
+        return;
+    }
+
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+
+    if (
+        seconds < SAFE_TIME &&
+        seconds > 0
+    ) {
+
+        crushMushroom();
+
+    } else {
+
+        document.getElementById("speech")
+            .textContent =
+            '"Okay... I\'ll wait here."';
+
+    }
+
+}
+
+
+/* ================================================
+   RESET
+================================================ */
+
+function resetTimer() {
+
+    if (
+        seconds > 0 &&
+        seconds < SAFE_TIME &&
+        !mushroomDead
+    ) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        crushMushroom();
+
+        return;
+
+    }
+
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    seconds = 0;
+
+    mushroomDead = false;
+
+    completed = false;
+
+
+    document.getElementById("timer")
+        .textContent = "00:00";
+
+
+    document.getElementById("speech")
+        .textContent =
+        '"Help me! Study for at least 15 minutes!"';
+
+
+    document.getElementById("status")
+        .textContent =
+        "⚠️ Keep studying for 15 minutes to save him.";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    const mushroom =
+        document.getElementById("mushroom");
+
+
+    mushroom.className = "";
+
+    mushroom.style.transform =
+        "scale(0.65)";
+
+
+    const rock =
+        document.getElementById("rock");
+
+
+    rock.style.display = "none";
+
+    rock.className = "";
+
+
+    const goo =
+        document.getElementById("goo");
+
+
+    goo.className = "";
+
+    goo.style.opacity = "0";
+
+}
+
+
+/* ================================================
+   TIMER DISPLAY
+================================================ */
+
+function updateTimer() {
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+
+    const secs =
+        seconds % 60;
+
+
+    document.getElementById("timer")
+        .textContent =
+
+        String(minutes).padStart(2, "0")
+
+        +
+
+        ":"
+
+        +
+
+        String(secs).padStart(2, "0");
+
+}
+
+
+/* ================================================
+   MUSHROOM GROWTH
+================================================ */
+
+function updateMushroom() {
+
+    const progress =
+        Math.min(
+            seconds / MAX_TIME,
+            1
+        );
+
+
+    const scale =
+        0.65 +
+        progress * 0.55;
+
+
+    const mushroom =
+        document.getElementById("mushroom");
+
+
+    mushroom.style.transform =
+        `scale(${scale})`;
+
+
+    if (
+        seconds > SAFE_TIME * 0.65 &&
+        seconds < SAFE_TIME
+    ) {
+
+        mushroom.classList.add("nervous");
+
+    } else {
+
+        mushroom.classList.remove("nervous");
+
+    }
+
+}
+
+
+/* ================================================
+   MUSHROOM SPEECH
+================================================ */
+
+function updateDialogue() {
+
+    const speech =
+        document.getElementById("speech");
+
+
+    const status =
+        document.getElementById("status");
+
+
+    if (seconds < SAFE_TIME * 0.25) {
+
+        speech.textContent =
+            '"Please keep studying..."';
+
+    }
+
+
+    else if (seconds < SAFE_TIME * 0.5) {
+
+        speech.textContent =
+            '"You are doing great. Do NOT press pause."';
+
+    }
+
+
+    else if (seconds < SAFE_TIME * 0.75) {
+
+        speech.textContent =
+            '"Is... is that rock getting closer?"';
+
+    }
+
+
+    else if (seconds < SAFE_TIME) {
+
+        speech.textContent =
+            '"PLEASE DO NOT STOP NOW."';
+
+    }
+
+
+    else {
+
+        speech.textContent =
+            '"I\'M SAFE! Keep going! 🍄"';
+
+
+        status.textContent =
+            "✓ Mushroom saved — pausing is now safe.";
+
+    }
+
+}
+
+
+/* ================================================
+   ROCK ATTACK
+================================================ */
+
+function crushMushroom() {
+
+    mushroomDead = true;
+
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+
+    document.getElementById("speech")
+        .textContent =
+        '"WAIT—"';
+
+
+    const rock =
+        document.getElementById("rock");
+
+
+    rock.style.display = "block";
+
+
+    requestAnimationFrame(() => {
+
+        rock.classList.add("rockFall");
+
+    });
+
+
+    setTimeout(() => {
+
+        const mushroom =
+            document.getElementById("mushroom");
+
+
+        mushroom.className =
+            "squashed";
+
+
+        const goo =
+            document.getElementById("goo");
+
+
+        goo.classList.add("splat");
+
+
+        const app =
+            document.getElementById("app");
+
+
+        app.classList.add("screenShake");
+
+
+        document.getElementById("speech")
+            .textContent = "...";
+
+
+        document.getElementById("status")
+            .textContent =
+            "🍄 Focus session failed.";
+
+
+        document.getElementById("message")
+            .innerHTML =
+            "YOU KILLED HIM :(";
+
+
+        setTimeout(() => {
+
+            app.classList.remove(
+                "screenShake"
+            );
+
+        }, 300);
+
+
+    }, 580);
+
+}
+
+
+/* ================================================
+   COMPLETE SESSION
+================================================ */
+
+function finishSession() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    completed = true;
+
+
+    const mushroom =
+        document.getElementById("mushroom");
+
+
+    mushroom.classList.remove("nervous");
+
+    mushroom.classList.add("happy");
+
+
+    document.getElementById("speech")
+        .textContent =
+        '"I knew you could do it! 🍄"';
+
+
+    document.getElementById("status")
+        .textContent =
+        "✓ Focus session complete";
+
+
+    document.getElementById("message")
+        .innerHTML =
+        "🍄 WELL DONE! 🍄<br>You studied for one hour.";
+
+}
+
+
+/* ================================================
+   INITIALISE
+================================================ */
+
+resetTimer();
+
+</script>
+
+</body>
+
+</html>
